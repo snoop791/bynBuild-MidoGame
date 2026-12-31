@@ -90,13 +90,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'Your World. Your Games.',
-                    style: TextStyle(color: Colors.white.withOpacity(.85)),
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: .85),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     s.t(widget.fromRemote ? 'remoteHint' : 'offlineHint'),
                     style: TextStyle(
-                      color: Colors.white.withOpacity(.75),
+                      color: Colors.white.withValues(alpha: .75),
                       fontSize: 12,
                     ),
                   ),
@@ -138,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               gradient: LinearGradient(
                                 colors: [
                                   Colors.transparent,
-                                  Colors.black.withOpacity(.75),
+                                  Colors.black.withValues(alpha: .75),
                                 ],
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,

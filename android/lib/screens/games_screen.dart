@@ -44,8 +44,9 @@ class _GamesScreenState extends State<GamesScreen> {
   @override
   void didUpdateWidget(GamesScreen old) {
     super.didUpdateWidget(old);
-    if (old.initialCategory != widget.initialCategory)
+    if (old.initialCategory != widget.initialCategory) {
       _cat = widget.initialCategory;
+    }
   }
 
   @override
@@ -168,7 +169,7 @@ class CategoriesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = widget.strings;
+    final s = strings;
     return GridView.builder(
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

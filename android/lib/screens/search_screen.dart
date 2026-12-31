@@ -41,7 +41,6 @@ class _SearchScreenState extends State<SearchScreen> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: SearchBar(
-              autofocus: true,
               hintText: s.t('searchHint'),
               leading: const Icon(Icons.search),
               onChanged: (v) => setState(() => _q = v),

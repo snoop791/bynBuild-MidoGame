@@ -5,7 +5,6 @@ import '../l10n/app_strings.dart';
 import '../models/game.dart';
 import '../widgets/game_card.dart';
 import '../player/player_screen.dart';
-import 'search_screen.dart';
 
 class GameDetailScreen extends StatelessWidget {
   final AppStrings strings;
@@ -84,7 +83,7 @@ class GameDetailScreen extends StatelessWidget {
                   ),
                 ),
                 Material(
-                  color: Colors.black.withOpacity(.35),
+                  color: Colors.black.withValues(alpha: .35),
                   child: InkWell(
                     onTap: () {
                       onPushHistory(game);

@@ -190,7 +190,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           if (_error)
             Positioned.fill(
               child: ColoredBox(
-                color: Colors.black.withOpacity(.82),
+                color: Colors.black.withValues(alpha: .82),
                 child: Center(
                   child: Padding(
                     padding: const EdgeInsets.all(24),

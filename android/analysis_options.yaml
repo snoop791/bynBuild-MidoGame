@@ -3,3 +3,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   errors:
     todo: ignore
+    # Zukunftssicherheit: neuere Flutter-Versionen markieren z. B. package:flutter/material.dart
+    # als deprecated (Nachfolger material_ui). Die App bleibt auf der gepinnten CI-Version (3.35.1)
+    # kompilierbar; diese Info soll den Build nicht rot machen.
+    deprecated_member_use: ignore
