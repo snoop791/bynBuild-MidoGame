@@ -1,0 +1,26 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Snake Classic — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;touch-action:none}h1{font-size:20px;margin:4px}canvas{background:#120b2e;border:2px solid #a855f7;border-radius:12px;max-width:92vw;height:auto}.btns{display:grid;grid-template-columns:repeat(3,56px);gap:6px}button{background:#1b1345;color:#fff;border:1px solid #a855f7;border-radius:10px;padding:12px;font-size:18px}button:active{background:#a855f7}#score{font-weight:700;color:#22d3ee}</style></head>
+<body><h1>🐍 Snake <span id="score">0</span></h1><canvas id="c" width="360" height="360"></canvas>
+<div id="msg" style="min-height:20px;color:#fbbf24;font-weight:700"></div>
+<div class="btns"><span></span><button data-d="0,-1">▲</button><span></span><button data-d="-1,0">◀</button><button id="go">▶</button><button data-d="1,0">▶</button><span></span><button data-d="0,1">▼</button><span></span></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),N=18,S=360/N;let snake,dir,next,apple,score,run,timer;
+function reset(){snake=[[8,9],[7,9],[6,9]];dir=[1,0];next=[1,0];score=0;run=false;place();draw();msg('Tippe ▶ oder wische zum Starten');document.getElementById('score').textContent=0;}
+function place(){do{apple=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)]}while(snake.some(s=>s[0]===apple[0]&&s[1]===apple[1]))}
+function msg(t){document.getElementById('msg').textContent=t}
+function draw(){x.clearRect(0,0,360,360);x.strokeStyle='#241455';for(let i=0;i<=N;i++){x.beginPath();x.moveTo(i*S,0);x.lineTo(i*S,360);x.stroke();x.beginPath();x.moveTo(0,i*S);x.lineTo(360,i*S);x.stroke();}
+x.fillStyle='#f43f5e';x.beginPath();x.arc(apple[0]*S+S/2,apple[1]*S+S/2,S*0.35,0,7);x.fill();
+snake.forEach((s,i)=>{x.fillStyle=i?'#22c55e':'#86efac';x.fillRect(s[0]*S+1,s[1]*S+1,S-2,S-2);});}
+function step(){dir=next;const h=[snake[0][0]+dir[0],snake[0][1]+dir[1]];
+if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||snake.some(s=>s[0]===h[0]&&s[1]===h[1])){clearInterval(timer);run=false;msg('💥 Game Over! Score: '+score+' — ▶ für Neustart');return;}
+snake.unshift(h);if(h[0]===apple[0]&&h[1]===apple[1]){score+=10;document.getElementById('score').textContent=score;place();}else snake.pop();draw();}
+function start(){if(run)return;reset();run=true;timer=setInterval(step,130);msg('');}
+document.getElementById('go').onclick=()=>{snake&&snake.length>3&&run?0:start();if(!run)start();};
+function setDir(dx,dy){if(dir[0]===-dx&&dir[1]===-dy)return;next=[dx,dy];if(!run)start();}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const[a,bb]=b.dataset.d.split(',').map(Number);setDir(a,bb);});
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();setDir(m[0],m[1]);}});
+let tx,ty;c.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+c.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)<20&&Math.abs(dy)<20)return;Math.abs(dx)>Math.abs(dy)?setDir(Math.sign(dx),0):setDir(0,Math.sign(dy));});
+reset();
+</script></body></html>

@@ -1,0 +1,14 @@
+[
+  { "slug": "action", "name": { "de": "Action", "en": "Action", "ar": "أكشن" }, "icon": "🎮", "description": { "de": "Schnelle Spiele mit viel Action.", "en": "Fast-paced action games.", "ar": "ألعاب سريعة مليئة بالإثارة." } },
+  { "slug": "adventure", "name": { "de": "Abenteuer", "en": "Adventure", "ar": "مغامرات" }, "icon": "🗺️", "description": { "de": "Erkunde neue Welten.", "en": "Explore new worlds.", "ar": "استكشف عوالم جديدة." } },
+  { "slug": "racing", "name": { "de": "Rennen", "en": "Racing", "ar": "سباقات" }, "icon": "🏎️", "description": { "de": "Gib Vollgas!", "en": "Full throttle!", "ar": "انطلق بأقصى سرعة!" } },
+  { "slug": "sports", "name": { "de": "Sport", "en": "Sports", "ar": "رياضة" }, "icon": "⚽", "description": { "de": "Sportliche Herausforderungen.", "en": "Sporting challenges.", "ar": "تحديات رياضية." } },
+  { "slug": "strategy", "name": { "de": "Strategie", "en": "Strategy", "ar": "استراتيجية" }, "icon": "♟️", "description": { "de": "Plane voraus und gewinne.", "en": "Plan ahead and win.", "ar": "خطط مسبقًا وافُز." } },
+  { "slug": "puzzle", "name": { "de": "Puzzle", "en": "Puzzle", "ar": "ألغاز" }, "icon": "🧩", "description": { "de": "Knifflige Rätsel für Köpfe.", "en": "Tricky puzzles for busy minds.", "ar": "ألغاز صعبة للأذكياء." } },
+  { "slug": "arcade", "name": { "de": "Arcade", "en": "Arcade", "ar": "آركيد" }, "icon": "🕹️", "description": { "de": "Klassische Arcade-Spiele.", "en": "Classic arcade games.", "ar": "ألعاب آركيد كلاسيكية." } },
+  { "slug": "simulation", "name": { "de": "Simulation", "en": "Simulation", "ar": "محاكاة" }, "icon": "🎛️", "description": { "de": "Simuliere die Realität.", "en": "Simulate reality.", "ar": "حاكي الواقع." } },
+  { "slug": "multiplayer", "name": { "de": "Mehrspieler", "en": "Multiplayer", "ar": "لعبة جماعية" }, "icon": "👥", "description": { "de": "Spiele mit anderen.", "en": "Play with others.", "ar": "العب مع الآخرين." } },
+  { "slug": "educational", "name": { "de": "Lernspiele", "en": "Educational", "ar": "تعليمية" }, "icon": "📚", "description": { "de": "Lernen mit Spaß.", "en": "Learning with fun.", "ar": "التعلم بمتعة." } },
+  { "slug": "casual", "name": { "de": "Casual", "en": "Casual", "ar": "غير رسمية" }, "icon": "☕", "description": { "de": "Leichte Spiele für zwischendurch.", "en": "Light games for in between.", "ar": "ألعاب خفيفة للاسترخاء." } },
+  { "slug": "brain", "name": { "de": "Denkspiele", "en": "Brain Games", "ar": "ألعاب ذهنية" }, "icon": "🧠", "description": { "de": "Trainiere dein Gehirn.", "en": "Train your brain.", "ar": "درّب عقلك." } }
+]

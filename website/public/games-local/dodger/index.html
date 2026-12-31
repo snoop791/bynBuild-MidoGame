@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Asteroid Dodge — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}h1{font-size:20px;margin:2px}canvas{background:#020617;border:2px solid #a855f7;border-radius:12px;max-width:92vw;height:auto;touch-action:none}#hud{font-weight:700;color:#22d3ee}#msg{color:#fbbf24;font-weight:700;min-height:20px}</style></head>
+<body><h1>☄️ Asteroid Dodge</h1><div id="hud">Zeit: 0s · Sterne: 0</div><canvas id="c" width="360" height="480"></canvas><div id="msg">Bewege mit Maus/Finger/Pfeilen — tippen zum Start</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=360,H=480;let ship,rocks,stars,t0,got,run,raf,py;
+function reset(){ship={x:W/2,y:H-46};py=ship.y;rocks=[];stars=[];t0=Date.now();got=0;run=false;draw();}
+function msg(t){document.getElementById('msg').textContent=t}
+function sec(){return Math.floor((Date.now()-t0)/1000)}
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(let i=0;i<40;i++){x.fillRect((i*83)%W,(i*137+((Date.now()/40)%H))%H,2,2);}
+x.font='30px serif';x.fillText('🚀',ship.x-16,ship.y+12);
+rocks.forEach(r=>{x.font=(r.s+14)+'px serif';x.fillText('☄️',r.x,r.y);});
+stars.forEach(s=>{x.font='20px serif';x.fillText('⭐',s.x,s.y);});
+document.getElementById('hud').textContent='Zeit: '+sec()+'s · Sterne: '+got;}
+function step(){if(Math.random()<.035)rocks.push({x:Math.random()*(W-30),y:-24,s:16+Math.random()*18,v:1.6+Math.random()*2.2+sec()*.02});
+if(Math.random()<.012)stars.push({x:Math.random()*(W-24),y:-20,v:1.4});
+ship.x+=(py===undefined?0:0); // ship folgt Ziel via pointer
+rocks.forEach(r=>r.y+=r.v);stars.forEach(s=>s.y+=s.v);
+rocks=rocks.filter(r=>{const hit=Math.abs(r.x+10-ship.x)<24&&Math.abs(r.y-ship.y)<24;if(hit){run=false;msg('💥 Kollision bei '+sec()+'s! Sterne: '+got+' — tippen für Neustart');return false;}return r.y<H+30;});
+stars=stars.filter(s=>{if(Math.abs(s.x+8-ship.x)<26&&Math.abs(s.y-ship.y)<26){got++;return false;}return s.y<H+26;});
+draw();if(run)raf=requestAnimationFrame(step);}
+function start(){if(run)return;reset();run=true;msg('');step();}
+function move(clientX){const r=c.getBoundingClientRect();ship.x=Math.max(18,Math.min(W-18,(clientX-r.left)*(W/r.width)));if(!run)draw();}
+c.addEventListener('pointermove',e=>move(e.clientX));c.addEventListener('pointerdown',e=>{move(e.clientX);start();});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ship.x=Math.max(18,ship.x-22);if(e.key==='ArrowRight')ship.x=Math.min(W-18,ship.x+22);if(e.key===' '){e.preventDefault();start();}if(!run)draw();});
+reset();
+</script></body></html>

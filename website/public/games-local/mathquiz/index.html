@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Quiz — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}h1{font-size:20px;margin:2px}#q{font-size:44px;font-weight:900;background:#120b2e;border:2px solid #a855f7;border-radius:16px;padding:18px 28px}#opts{display:grid;grid-template-columns:repeat(2,130px);gap:10px}button.op{background:#1b1345;color:#fff;border:2px solid #2a1f5e;border-radius:12px;padding:14px;font-size:20px;font-weight:800;cursor:pointer}button.op:hover{border-color:#22d3ee}#hud{color:#22d3ee;font-weight:700}#bar{width:280px;height:10px;background:#241455;border-radius:99px;overflow:hidden}#fill{height:100%;background:#22c55e;width:100%;transition:width .2s}#msg{min-height:22px;font-weight:700;color:#fbbf24}</style></head>
+<body><h1>➗ Math Quiz</h1><div id="hud">Punkte: 0 · Runde: 1</div><div id="bar"><div id="fill"></div></div><div id="q">?</div><div id="opts"></div><div id="msg">Wähle die richtige Antwort!</div>
+<script>
+let ans,score=0,round=1,timeLeft=15,timer=null;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function next(){const lvl=Math.min(100,round*10);const op=['+','−','×'][rnd(0,2)];let a,b;
+if(op==='+'){a=rnd(2,lvl);b=rnd(2,lvl);ans=a+b;}
+else if(op==='−'){a=rnd(5,lvl+5);b=rnd(1,a);ans=a-b;}
+else{a=rnd(2,12);b=rnd(2,12);ans=a*b;}
+document.getElementById('q').textContent=a+' '+op+' '+b+' = ?';
+const opts=new Set([ans]);while(opts.size<4){const d=rnd(-10,10);const v=ans+d;if(v>=0)opts.add(v);}
+const box=document.getElementById('opts');box.innerHTML='';
+[...opts].sort(()=>Math.random()-.5).forEach(v=>{const btn=document.createElement('button');btn.className='op';btn.textContent=v;btn.onclick=()=>pick(v,btn);box.appendChild(btn);});
+timeLeft=15;clearInterval(timer);timer=setInterval(tick,1000);tick();hud();}
+function tick(){document.getElementById('fill').style.width=(timeLeft/15*100)+'%';
+document.getElementById('fill').style.background=timeLeft<=5?'#ef4444':'#22c55e';
+if(timeLeft<=0){clearInterval(timer);document.getElementById('msg').textContent='⏰ Zeit um! Richtige Antwort: '+ans;setTimeout(()=>{endRound(false)},900);}}
+function hud(){document.getElementById('hud').textContent='Punkte: '+score+' · Runde: '+round+' · ⏱ '+timeLeft+'s';}
+function pick(v,btn){clearInterval(timer);
+if(v===ans){score+=10+timeLeft;btn.style.background='#14532d';document.getElementById('msg').textContent='✅ Richtig! +'+(10+timeLeft);}
+else{btn.style.background='#7f1d1d';document.getElementById('msg').textContent='❌ Falsch! Richtig: '+ans;}
+setTimeout(()=>endRound(v===ans),800);}
+function endRound(){round++;hud();next();}
+next();
+</script></body></html>

@@ -1,0 +1,69 @@
+name: quality-check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: JSON-Daten validieren
+        run: node scripts/validate-data.mjs
+      - name: Katalog-Import (Trockentest, keine Schreibrechte)
+        run: node scripts/generate-catalog.mjs --input data/sources-example.csv --limit 2
+      - name: Secret-Scan (keine Schlüssel im Repo)
+        run: |
+          set -e
+          if grep -RInE --exclude-dir=node_modules --exclude-dir=dist --exclude='*.md' --exclude='pnpm-lock.yaml' \
+            'BEGIN (RSA )?PRIVATE KEY|GITHUB_TOKEN=[A-Za-z0-9]|SESSION_SECRET=[^ ]{8,}|client_secret[^ ]*=' . ; then
+            echo '::error::Verdächtige Secret im Repo gefunden'; exit 1
+          fi
+          echo 'Secret-Scan ok'
+
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test

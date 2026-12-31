@@ -1,0 +1,26 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pong — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}h1{font-size:20px;margin:2px}canvas{background:#000;border:2px solid #22d3ee;border-radius:12px;max-width:92vw;height:auto;touch-action:none}#hud{font-weight:700;color:#22d3ee}#msg{color:#fbbf24;font-weight:700;min-height:20px}</style></head>
+<body><h1>🏓 Pong</h1><div id="hud">Du 0 : 0 CPU · Ziel: 5</div><canvas id="c" width="400" height="300"></canvas><div id="msg">Bewege Maus/Finger oder Pfeile · tippen zum Start</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=400,H=300;let ball,me,cpu,sm,sc,run,raf;
+function reset(){ball={x:W/2,y:H/2,dx:2.6,dy:1.8,r:7};me=H/2-36;cpu=H/2-36;sm=0;sc=0;run=false;draw();}
+function msg(t){document.getElementById('msg').textContent=t}
+function draw(){x.clearRect(0,0,W,H);x.strokeStyle='#334155';x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();
+x.fillStyle='#22d3ee';x.fillRect(10,me,10,72);x.fillStyle='#f43f5e';x.fillRect(W-20,cpu,10,72);
+x.fillStyle='#fff';x.beginPath();x.arc(ball.x,ball.y,ball.r,0,7);x.fill();
+document.getElementById('hud').textContent='Du '+sm+' : '+sc+' CPU · Ziel: 5';}
+function step(){const target=ball.y-36;cpu+=(target-cpu)*.07;cpu=Math.max(0,Math.min(H-72,cpu));
+ball.x+=ball.dx;ball.y+=ball.dy;if(ball.y<ball.r||ball.y>H-ball.r)ball.dy*=-1;
+if(ball.x<24&&ball.y>me&&ball.y<me+72&&ball.dx<0){ball.dx*=-1;ball.dx*=1.05;}
+if(ball.x>W-24&&ball.y>cpu&&ball.y<cpu+72&&ball.dx>0){ball.dx*=-1;ball.dx*=1.05;}
+if(ball.x<-10){sc++;ball={x:W/2,y:H/2,dx:-2.6,dy:1.8,r:7};check();}
+if(ball.x>W+10){sm++;ball={x:W/2,y:H/2,dx:2.6,dy:1.8,r:7};check();}
+draw();if(run)raf=requestAnimationFrame(step);}
+function check(){draw();if(sm>=5||sc>=5){run=false;msg(sm>=5?'🏆 Du gewinnst '+sm+':'+sc+' — tippen für Neustart':'💥 CPU gewinnt '+sm+':'+sc+' — tippen für Neustart');}}
+function start(){if(run)return;reset();run=true;msg('');step();}
+function moveY(clientY){const r=c.getBoundingClientRect();me=Math.max(0,Math.min(H-72,(clientY-r.top)*(H/r.height)-36));if(!run)draw();}
+c.addEventListener('pointermove',e=>moveY(e.clientY));c.addEventListener('pointerdown',e=>{moveY(e.clientY);start();});
+addEventListener('keydown',e=>{if(e.key==='ArrowUp')me=Math.max(0,me-22);if(e.key==='ArrowDown')me=Math.min(H-72,me+22);if(e.key===' '){e.preventDefault();start();}if(!run)draw();});
+reset();
+</script></body></html>

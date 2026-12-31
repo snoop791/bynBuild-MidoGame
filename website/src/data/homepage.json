@@ -1,0 +1,132 @@
+{
+  "hero": {
+    "enabled": true,
+    "title": {
+      "de": "Deine Welt. Deine Spiele.",
+      "en": "Your World. Your Games.",
+      "ar": "عالمك. ألعابك."
+    },
+    "subtitle": {
+      "de": "Spiele kostenlos im Browser — ohne Download, auf Handy und Desktop.",
+      "en": "Play free in your browser — no download, on mobile and desktop.",
+      "ar": "العب مجانًا في المتصفح — بدون تنزيل، على الهاتف والحاسوب."
+    },
+    "cta": {
+      "de": "Jetzt spielen",
+      "en": "Play now",
+      "ar": "العب الآن"
+    }
+  },
+  "sections": [
+    {
+      "id": "featured",
+      "enabled": true,
+      "order": 1,
+      "limit": 4,
+      "title": {
+        "de": "Empfohlene Spiele",
+        "en": "Featured Games",
+        "ar": "ألعاب مميزة"
+      }
+    },
+    {
+      "id": "leaderboard",
+      "enabled": true,
+      "order": 2,
+      "limit": 3,
+      "title": {
+        "de": "Leaderboard",
+        "en": "Leaderboard",
+        "ar": "لوحة الشرف"
+      }
+    },
+    {
+      "id": "trending",
+      "enabled": true,
+      "order": 3,
+      "limit": 8,
+      "title": {
+        "de": "Trendend",
+        "en": "Trending",
+        "ar": "رائج الآن"
+      }
+    },
+    {
+      "id": "popular",
+      "enabled": true,
+      "order": 4,
+      "limit": 8,
+      "title": {
+        "de": "Beliebt",
+        "en": "Popular",
+        "ar": "الأكثر شعبية"
+      }
+    },
+    {
+      "id": "new",
+      "enabled": true,
+      "order": 5,
+      "limit": 8,
+      "title": {
+        "de": "Neu",
+        "en": "New Games",
+        "ar": "جديد"
+      }
+    },
+    {
+      "id": "toprated",
+      "enabled": true,
+      "order": 6,
+      "limit": 8,
+      "title": {
+        "de": "Top bewertet",
+        "en": "Top Rated",
+        "ar": "الأعلى تقييمًا"
+      }
+    },
+    {
+      "id": "recommended",
+      "enabled": true,
+      "order": 7,
+      "limit": 8,
+      "title": {
+        "de": "Für dich empfohlen",
+        "en": "Recommended For You",
+        "ar": "موصى به لك"
+      }
+    },
+    {
+      "id": "quickgames",
+      "enabled": true,
+      "order": 8,
+      "limit": 12,
+      "title": {
+        "de": "Schnellspiele",
+        "en": "Quick Games",
+        "ar": "ألعاب سريعة"
+      }
+    },
+    {
+      "id": "categories",
+      "enabled": true,
+      "order": 9,
+      "limit": 12,
+      "title": {
+        "de": "Kategorien",
+        "en": "Categories",
+        "ar": "الفئات"
+      }
+    },
+    {
+      "id": "recent",
+      "enabled": true,
+      "order": 10,
+      "limit": 8,
+      "title": {
+        "de": "Zuletzt gespielt",
+        "en": "Recently Played",
+        "ar": "العب مؤخرًا"
+      }
+    }
+  ]
+}

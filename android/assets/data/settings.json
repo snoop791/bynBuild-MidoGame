@@ -1,0 +1,26 @@
+{
+  "siteName": "MidoGameVerse",
+  "tagline": "Your World. Your Games.",
+  "defaultLanguage": "de",
+  "theme": "midnight",
+  "themesAvailable": ["midnight", "cyber", "royal"],
+  "catalogUrl": "https://raw.githubusercontent.com/OWNER/MidoGameVerse/main/data/games.json",
+  "seo": {
+    "title": "MidoGameVerse — Your World. Your Games.",
+    "description": "Kostenlose HTML5-Spiele im Browser spielen: Action, Puzzle, Arcade und mehr. DE · EN · AR",
+    "keywords": "games, spiele, html5 games, online games, arcade, puzzle"
+  },
+  "social": { "github": "https://github.com/OWNER/MidoGameVerse" },
+  "ads": {
+    "enabled": false,
+    "provider": "custom",
+    "slots": [
+      { "id": "header", "position": "header", "enabled": false, "code": "", "devices": ["desktop", "mobile"] },
+      { "id": "infeed", "position": "infeed", "enabled": false, "code": "", "devices": ["desktop", "mobile"] },
+      { "id": "sidebar", "position": "sidebar", "enabled": false, "code": "", "devices": ["desktop"] },
+      { "id": "footer", "position": "footer", "enabled": false, "code": "", "devices": ["desktop", "mobile"] }
+    ]
+  },
+  "maintenance": false,
+  "footerText": { "de": "© 2026 MidoGameVerse. Alle Rechte vorbehalten.", "en": "© 2026 MidoGameVerse. All rights reserved.", "ar": "© 2026 MidoGameVerse. جميع الحقوق محفوظة." }
+}

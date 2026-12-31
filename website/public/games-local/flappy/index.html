@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Flappy Dash — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}h1{font-size:20px;margin:2px}canvas{background:linear-gradient(#38bdf8,#2563eb);border:2px solid #a855f7;border-radius:12px;max-width:92vw;height:auto;touch-action:none}#hud{font-weight:700;color:#22d3ee}#msg{color:#fbbf24;font-weight:700;min-height:20px}</style></head>
+<body><h1>🐦 Flappy Dash</h1><div id="hud">Score: 0 · Best: 0</div><canvas id="c" width="360" height="480"></canvas><div id="msg">Tippen / Leertaste zum Flattern</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=360,H=480;let bird,pipes,score,best=+localStorage.getItem('mgvflappybest')||0,run,raf,frame;
+function reset(){bird={y:H/2,v:0};pipes=[];score=0;frame=0;run=false;draw();}
+function msg(t){document.getElementById('msg').textContent=t}
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='#14532d';x.fillRect(0,H-24,W,24);
+pipes.forEach(p=>{x.fillStyle='#16a34a';x.fillRect(p.x,0,62,p.top);x.fillRect(p.x,p.top+140,62,H-24-(p.top+140));x.fillStyle='#15803d';x.fillRect(p.x-4,p.top-16,70,16);x.fillRect(p.x-4,p.top+140,70,16);});
+x.font='30px serif';x.fillText('🐦',42,bird.y+10);
+document.getElementById('hud').textContent='Score: '+score+' · Best: '+best;}
+function step(){frame++;bird.v=Math.min(7,bird.v+.35);bird.y+=bird.v;
+if(frame%95===0)pipes.push({x:W+10,top:40+Math.random()*200});
+pipes.forEach(p=>{p.x-=2.6;if(!p.passed&&p.x<60){p.passed=true;score++;if(score>best){best=score;localStorage.setItem('mgvflappybest',best);}}});
+pipes=pipes.filter(p=>p.x>-80);
+const dead=bird.y<8||bird.y>H-32||pipes.some(p=>52>p.x&&38<p.x+62&&(bird.y-12<p.top||bird.y+12>p.top+140));
+draw();if(dead){run=false;msg('💥 Crash! Score: '+score+' — tippen für Neustart');return;}raf=requestAnimationFrame(step);}
+function flap(){if(!run){reset();run=true;msg('');bird.v=-6;step();}else bird.v=-6;}
+c.addEventListener('pointerdown',e=>{e.preventDefault();flap();});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();flap();}});
+reset();
+</script></body></html>

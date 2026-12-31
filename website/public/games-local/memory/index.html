@@ -1,0 +1,15 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Match — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px}h1{font-size:20px;margin:2px}#grid{display:grid;grid-template-columns:repeat(4,72px);gap:8px}.card{width:72px;height:72px;border-radius:12px;border:2px solid #a855f7;background:#1b1345;font-size:34px;cursor:pointer;display:grid;place-items:center;color:transparent;user-select:none}.card.open{background:#fff;color:#111}.card.done{background:#14532d;border-color:#22c55e;color:#fff;cursor:default}button{background:#a855f7;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}#hud{color:#22d3ee;font-weight:700}</style></head>
+<body><h1>🃏 Memory Match</h1><div id="hud">Züge: 0 · Paare: 0/8</div><div id="grid"></div><button id="again">↺ Neu starten</button><div id="msg" style="color:#fbbf24;font-weight:700"></div>
+<script>
+const icons=['🚀','🍎','⚽','🎸','🐙','🌙','🍕','🎲'];let open=[],moves=0,found=0,lock=false;
+function deal(){const deck=[...icons,...icons].sort(()=>Math.random()-.5);const g=document.getElementById('grid');g.innerHTML='';open=[];moves=0;found=0;lock=false;document.getElementById('msg').textContent='';
+deck.forEach(ic=>{const d=document.createElement('div');d.className='card';d.textContent=ic;d.dataset.ic=ic;d.onclick=()=>flip(d);g.appendChild(d);});hud();}
+function hud(){document.getElementById('hud').textContent='Züge: '+moves+' · Paare: '+found+'/8';}
+function flip(d){if(lock||d.classList.contains('open')||d.classList.contains('done'))return;d.classList.add('open');open.push(d);
+if(open.length===2){moves++;hud();lock=true;const[a,b]=open;
+if(a.dataset.ic===b.dataset.ic){setTimeout(()=>{a.classList.add('done');b.classList.add('done');found++;open=[];lock=false;hud();if(found===8)document.getElementById('msg').textContent='🏆 Geschafft in '+moves+' Zügen!';},250);}
+else setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');open=[];lock=false;},650);}}
+document.getElementById('again').onclick=deal;deal();
+</script></body></html>

@@ -1,0 +1,4 @@
+title,playUrl,category,developer,source,license
+Snake Classic,/games-local/snake/index.html,arcade,MidoGameVerse,Eigene Entwicklung,MIT
+2048 (Original),https://gabrielecirulli.github.io/2048/,puzzle,Gabriele Cirulli,GitHub Pages,MIT
+T-Rex Runner,https://wayou.github.io/t-rex-runner/,arcade,Wayou,GitHub Pages,MIT

@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Minesweeper — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px}h1{font-size:20px;margin:2px}#grid{display:grid;grid-template-columns:repeat(9,34px);gap:3px}.cell{width:34px;height:34px;border-radius:6px;border:1px solid #2a1f5e;background:#1b1345;display:grid;place-items:center;font-weight:800;cursor:pointer;user-select:none}.cell.open{background:#ece8ff;color:#111}.cell.mine{background:#ef4444}.c1{color:#2563eb}.c2{color:#16a34a}.c3{color:#dc2626}.c4{color:#7c3aed}.c5{color:#b45309}button{background:#a855f7;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}#hud{color:#22d3ee;font-weight:700}#msg{color:#fbbf24;font-weight:700;min-height:20px}.mode{background:#f59e0b!important;color:#111!important}</style></head>
+<body><h1>💣 Minesweeper</h1><div id="hud">💣 10 · Modus: Aufdecken</div><div id="grid"></div>
+<div style="display:flex;gap:8px"><button id="mode">🚩 Flagge: AUS</button><button id="again">↺ Neu</button></div><div id="msg"></div>
+<script>
+const N=9,MINES=10;let cells,started,over,flagMode=false,revealed=0;
+function reset(){cells=Array.from({length:N*N},()=>({mine:false,open:false,flag:false,n:0}));started=false;over=false;revealed=0;document.getElementById('msg').textContent='Tippen zum Starten (1. Klick sicher)';draw();}
+function plant(safe){let placed=0;while(placed<MINES){const i=Math.floor(Math.random()*N*N);if(i!==safe&&!cells[i].mine){cells[i].mine=true;placed++;}}
+cells.forEach((c,i)=>{if(c.mine)return;const x=i%N,y=(i/N)|0;c.n=neighbors(x,y).filter(j=>cells[j].mine).length;});}
+function neighbors(x,y){const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<N&&ny<N)out.push(ny*N+nx);}return out;}
+function draw(){const g=document.getElementById('grid');g.innerHTML='';
+cells.forEach((c,i)=>{const d=document.createElement('div');d.className='cell'+(c.open?' open':'')+(c.open&&c.mine?' mine':'');d.textContent=c.flag?'🚩':c.open?(c.mine?'💣':c.n||''):'';
+if(c.open&&c.n)d.classList.add('c'+Math.min(5,c.n));
+d.onclick=()=>click(i,false);d.oncontextmenu=e=>{e.preventDefault();click(i,true);};g.appendChild(d);});
+document.getElementById('hud').textContent='💣 '+(MINES-cells.filter(c=>c.flag).length)+' · Modus: '+(flagMode?'Flagge':'Aufdecken');}
+function reveal(i){const c=cells[i];if(!c||c.open||c.flag)return;c.open=true;revealed++;
+if(c.n===0&&!c.mine){const x=i%N,y=(i/N)|0;neighbors(x,y).forEach(reveal);}}
+function click(i,forceFlag){if(over)return;const c=cells[i];const useFlag=forceFlag||flagMode;
+if(useFlag){if(!c.open){c.flag=!c.flag;draw();}return;}
+if(c.open)return;if(!started){plant(i);started=true;}
+if(c.mine){cells.forEach(cc=>{if(cc.mine)cc.open=true;});over=true;document.getElementById('msg').textContent='💥 Bumm! Tippe ↺ Neu';draw();return;}
+reveal(i);draw();
+if(revealed===N*N-MINES){over=true;document.getElementById('msg').textContent='🏆 Gewonnen! Alle Minen sicher umgangen.';}}
+document.getElementById('mode').onclick=e=>{flagMode=!flagMode;e.target.textContent=flagMode?'🚩 Flagge: AN':'🚩 Flagge: AUS';e.target.classList.toggle('mode',flagMode);draw();};
+document.getElementById('again').onclick=reset;reset();
+</script></body></html>

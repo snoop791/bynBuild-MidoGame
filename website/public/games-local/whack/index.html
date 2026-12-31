@@ -1,0 +1,14 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whack-a-Mole — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px}h1{font-size:20px;margin:2px}#grid{display:grid;grid-template-columns:repeat(3,88px);gap:10px}.hole{width:88px;height:88px;border-radius:50%;background:#241455;border:3px solid #2a1f5e;display:grid;place-items:center;font-size:44px;cursor:pointer;user-select:none}.hole.up{background:#14532d}button{background:#a855f7;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}#hud{color:#22d3ee;font-weight:700}#msg{color:#fbbf24;font-weight:700;min-height:20px}</style></head>
+<body><h1>🔨 Whack-a-Mole</h1><div id="hud">Zeit: 30s · Punkte: 0</div><div id="grid"></div><button id="start">▶ Start (30s)</button><div id="msg"></div>
+<script>
+const grid=document.getElementById('grid');const holes=[];let score=0,time=30,iv=null,mv=null,running=false;
+for(let i=0;i<9;i++){const d=document.createElement('div');d.className='hole';d.textContent='🕳️';d.onclick=()=>{if(d.dataset.up&&running){score++;d.textContent='💥';d.classList.remove('up');d.dataset.up='';hud();}};grid.appendChild(d);holes.push(d);}
+function hud(){document.getElementById('hud').textContent='Zeit: '+time+'s · Punkte: '+score;}
+function mole(){holes.forEach(h=>{h.classList.remove('up');h.dataset.up='';if(Math.random()<.5)h.textContent='🕳️';});
+const h=holes[Math.floor(Math.random()*9)];h.classList.add('up');h.dataset.up='1';h.textContent='🦔';}
+document.getElementById('start').onclick=()=>{if(running)return;score=0;time=30;running=true;hud();document.getElementById('msg').textContent='';
+iv=setInterval(()=>{time--;hud();if(time<=0){clearInterval(iv);clearInterval(mv);running=false;holes.forEach(h=>{h.classList.remove('up');h.textContent='🕳️';});document.getElementById('msg').textContent='⏰ Zeit um! Punkte: '+score;}},1000);
+mv=setInterval(mole,650);mole();};
+</script></body></html>

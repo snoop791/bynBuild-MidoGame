@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Breakout — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}h1{font-size:20px;margin:4px}canvas{background:#120b2e;border:2px solid #22d3ee;border-radius:12px;max-width:92vw;height:auto;touch-action:none}#hud{font-weight:700;color:#22d3ee}#msg{color:#fbbf24;font-weight:700;min-height:20px}</style></head>
+<body><h1>🧱 Breakout</h1><div id="hud">Punkte: 0 · Leben: ❤️❤️❤️</div><canvas id="c" width="400" height="480"></canvas><div id="msg">Tippe / bewege die Maus zum Starten</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=400,H=480;
+let ball,paddle,bricks,score,lives,run,raf;
+function reset(){ball={x:W/2,y:H-40,dx:2.4,dy:-2.6,r:8};paddle={w:84,h:12,px:(W-84)/2};score=0;lives=3;run=false;
+bricks=[];const cols=['#f43f5e','#f59e0b','#22c55e','#22d3ee','#a855f7'];for(let r=0;r<5;r++)for(let col=0;col<8;col++)bricks.push({x:12+col*48,y:44+r*22,w:42,h:16,c:cols[r],alive:true});draw();}
+function hud(){document.getElementById('hud').textContent='Punkte: '+score+' · Leben: '+'❤️'.repeat(Math.max(0,lives));}
+function draw(){x.clearRect(0,0,W,H);bricks.forEach(b=>{if(b.alive){x.fillStyle=b.c;x.fillRect(b.x,b.y,b.w,b.h);}});
+x.fillStyle='#e879f9';x.beginPath();x.arc(ball.x,ball.y,ball.r,0,7);x.fill();
+x.fillStyle='#22d3ee';x.fillRect(paddle.px,H-24,paddle.w,paddle.h);}
+function msg(t){document.getElementById('msg').textContent=t}
+function step(){ball.x+=ball.dx;ball.y+=ball.dy;
+if(ball.x<ball.r||ball.x>W-ball.r)ball.dx*=-1;if(ball.y<ball.r)ball.dy*=-1;
+if(ball.y+ball.r>=H-24&&ball.x>paddle.px&&ball.x<paddle.px+paddle.w){ball.dy=-Math.abs(ball.dy);ball.y=H-24-ball.r-1;ball.dx=((ball.x-(paddle.px+paddle.w/2))/(paddle.w/2))*3.4;}
+for(const b of bricks){if(b.alive&&ball.x>b.x&&ball.x<b.x+b.w&&ball.y>b.y&&ball.y<b.y+b.h){b.alive=false;ball.dy*=-1;score+=10;break;}}
+if(ball.y>H){lives--;hud();if(lives<=0){cancelAnimationFrame(raf);run=false;msg('💥 Game Over! Punkte: '+score+' — tippen für Neustart');return;}ball={x:W/2,y:H-40,dx:2.4,dy:-2.6,r:8};}
+if(bricks.every(b=>!b.alive)){cancelAnimationFrame(raf);run=false;msg('🏆 Geschafft! Punkte: '+score+' — tippen für Neustart');return;}
+draw();hud();raf=requestAnimationFrame(step);}
+function start(){if(run)return;reset();run=true;msg('');step();}
+function move(clientX){const r=c.getBoundingClientRect();paddle.px=Math.max(0,Math.min(W-paddle.w,(clientX-r.left)*(W/r.width)-paddle.w/2));if(!run)draw();}
+c.addEventListener('pointermove',e=>move(e.clientX));c.addEventListener('pointerdown',e=>{move(e.clientX);start();});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')paddle.px=Math.max(0,paddle.px-24);if(e.key==='ArrowRight')paddle.px=Math.min(W-paddle.w,paddle.px+24);if(e.key===' '){e.preventDefault();start();}if(!run)draw();});
+reset();hud();
+</script></body></html>

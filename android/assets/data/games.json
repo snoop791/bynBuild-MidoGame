@@ -1,0 +1,128 @@
+[
+  {
+    "id": "g001", "slug": "snake-classic", "title": "Snake Classic",
+    "description": { "de": "Der Spiele-Klassiker: Friss Äpfel, wachse und beiß dich nicht selbst.", "en": "The classic: eat apples, grow, and don't bite yourself.", "ar": "الكلاسيكية: كُل التفاح، كبر، ولا تعض نفسك." },
+    "category": "arcade", "tags": ["classic", "snake", "retro"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/snake/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-snake/640/400",
+    "rating": 4.7, "plays": 15230, "status": "published", "featured": true, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-05"
+  },
+  {
+    "id": "g002", "slug": "breakout", "title": "Breakout",
+    "description": { "de": "Zerstöre alle Steine mit Ball und Plattform.", "en": "Destroy all bricks with ball and paddle.", "ar": "دمّر كل الطوب بالكرة والمضرب." },
+    "category": "arcade", "tags": ["classic", "breakout"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/breakout/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-breakout/640/400",
+    "rating": 4.5, "plays": 9870, "status": "published", "featured": false, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-06"
+  },
+  {
+    "id": "g003", "slug": "memory-match", "title": "Memory Match",
+    "description": { "de": "Finde alle Kartenpaare mit möglichst wenigen Zügen.", "en": "Find all matching pairs in as few moves as possible.", "ar": "ابحث عن كل الأزواج بأقل حركات ممكنة." },
+    "category": "puzzle", "tags": ["memory", "kids", "brain"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/memory/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-memory/640/400",
+    "rating": 4.6, "plays": 11240, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-07"
+  },
+  {
+    "id": "g004", "slug": "2048-mgv", "title": "2048",
+    "description": { "de": "Verschiebe Zahlen und erreiche die 2048.", "en": "Slide numbers and reach 2048.", "ar": "حرّك الأرقام واصل إلى 2048." },
+    "category": "puzzle", "tags": ["2048", "numbers", "brain"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/mini2048/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-2048/640/400",
+    "rating": 4.8, "plays": 21450, "status": "published", "featured": true, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-08"
+  },
+  {
+    "id": "g005", "slug": "flappy-mgv", "title": "Flappy Dash",
+    "description": { "de": "Fliege durch die Lücken, ohne zu crashen.", "en": "Fly through the gaps without crashing.", "ar": "طِر عبر الفجوات دون أن تتحطم." },
+    "category": "arcade", "tags": ["flappy", "skill"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/flappy/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-flappy/640/400",
+    "rating": 4.3, "plays": 13420, "status": "published", "featured": false, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-09"
+  },
+  {
+    "id": "g006", "slug": "minesweeper", "title": "Minesweeper",
+    "description": { "de": "Der Klassiker: Markiere Minen, ohne eine zu treffen.", "en": "The classic: flag mines without hitting one.", "ar": "الكلاسيكية: علّم الألغام دون أن تصيب واحدًا." },
+    "category": "puzzle", "tags": ["minesweeper", "logic"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/minesweeper/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-mines/640/400",
+    "rating": 4.6, "plays": 8760, "status": "published", "featured": true, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-10"
+  },
+  {
+    "id": "g007", "slug": "pong", "title": "Pong",
+    "description": { "de": "Tischtennis-Pionier von 1972, spielbar gegen den Computer.", "en": "The 1972 table-tennis pioneer, playable against the computer.", "ar": "رائدة تنس الطاولة 1972، العب ضد الحاسوب." },
+    "category": "sports", "tags": ["pong", "retro", "duel"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/pong/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-pong/640/400",
+    "rating": 4.2, "plays": 6540, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-11"
+  },
+  {
+    "id": "g008", "slug": "asteroid-dodge", "title": "Asteroid Dodge",
+    "description": { "de": "Weiche den Asteroiden aus und überlebe so lange wie möglich.", "en": "Dodge the asteroids and survive as long as you can.", "ar": "تجنّب الكويكبات وابقَ لأطول وقت ممكن." },
+    "category": "action", "tags": ["space", "dodge", "reflex"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/dodger/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-dodge/640/400",
+    "rating": 4.4, "plays": 7890, "status": "published", "featured": false, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-12"
+  },
+  {
+    "id": "g009", "slug": "simon-says", "title": "Simon",
+    "description": { "de": "Merke dir die Reihenfolge und wiederhole sie.", "en": "Memorize the sequence and repeat it.", "ar": "احفظ التسلسل وكرّره." },
+    "category": "brain", "tags": ["memory", "simon"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/simon/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-simon/640/400",
+    "rating": 4.1, "plays": 4320, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-13"
+  },
+  {
+    "id": "g010", "slug": "whack-a-mole", "title": "Whack-a-Mole",
+    "description": { "de": "Triff die Maulwürfe, bevor sie abtauchen.", "en": "Whack the moles before they duck away.", "ar": "اضرب الخلد قبل أن يختفي." },
+    "category": "casual", "tags": ["whack", "reflex", "kids"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/whack/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-whack/640/400",
+    "rating": 4.0, "plays": 5980, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-14"
+  },
+  {
+    "id": "g011", "slug": "math-quiz", "title": "Math Quiz",
+    "description": { "de": "Rechne schnell mit steigender Schwierigkeit.", "en": "Calculate fast with rising difficulty.", "ar": "احسب بسرعة بصعوبة متزايدة." },
+    "category": "educational", "tags": ["math", "quiz", "kids"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/mathquiz/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-math/640/400",
+    "rating": 4.3, "plays": 7110, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-15"
+  },
+  {
+    "id": "g012", "slug": "color-match", "title": "Color Match",
+    "description": { "de": "Ordne die Farben und trainiere dein Auge.", "en": "Match the colors and train your eye.", "ar": "طابِق الألوان ودرّب عينك." },
+    "category": "brain", "tags": ["colors", "reflex"], "developer": "MidoGameVerse", "source": "Eigene Entwicklung (lokal gebündelt)", "license": "MIT (Projektlizenz)",
+    "playUrl": "/games-local/colormatch/index.html", "embedType": "local", "thumbnail": "https://picsum.photos/seed/mgv-color/640/400",
+    "rating": 3.9, "plays": 3890, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-16"
+  },
+  {
+    "id": "g013", "slug": "2048-gabriele", "title": "2048 (Original)",
+    "description": { "de": "Das Original-2048 von Gabriele Cirulli (Open Source).", "en": "The original 2048 by Gabriele Cirulli (open source).", "ar": "2048 الأصلي من غابرييل شيرولي (مفتوح المصدر)." },
+    "category": "puzzle", "tags": ["2048", "open-source"], "developer": "Gabriele Cirulli", "source": "GitHub Pages (gabrielecirulli.github.io)", "license": "MIT",
+    "playUrl": "https://gabrielecirulli.github.io/2048/", "embedType": "external", "thumbnail": "https://picsum.photos/seed/mgv-2048orig/640/400",
+    "rating": 4.9, "plays": 32100, "status": "published", "featured": true, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-17"
+  },
+  {
+    "id": "g014", "slug": "clumsy-bird", "title": "Clumsy Bird",
+    "description": { "de": "Flappy-Variante mit Canvas (Open Source).", "en": "Flappy variant with Canvas (open source).", "ar": "نسخة فلابي مع كانفس (مفتوح المصدر)." },
+    "category": "arcade", "tags": ["flappy", "open-source"], "developer": "Ellison Leão", "source": "GitHub Pages (ellisonleao.github.io)", "license": "MIT",
+    "playUrl": "https://ellisonleao.github.io/clumsy-bird/", "embedType": "external", "thumbnail": "https://picsum.photos/seed/mgv-clumsy/640/400",
+    "rating": 4.2, "plays": 11020, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-18"
+  },
+  {
+    "id": "g015", "slug": "trex-runner", "title": "T-Rex Runner",
+    "description": { "de": "Der Dino-Läufer aus Chrome, als Open Source.", "en": "The Chrome dino runner as open source.", "ar": "عدّاء الديناصور من كروم كمصدر مفتوح." },
+    "category": "arcade", "tags": ["runner", "dino", "open-source"], "developer": "Wayou", "source": "GitHub Pages (wayou.github.io)", "license": "MIT",
+    "playUrl": "https://wayou.github.io/t-rex-runner/", "embedType": "external", "thumbnail": "https://picsum.photos/seed/mgv-trex/640/400",
+    "rating": 4.4, "plays": 18760, "status": "published", "featured": false, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-19"
+  },
+  {
+    "id": "g016", "slug": "snake-patorjk", "title": "Snake (patorjk)",
+    "description": { "de": "Beliebte Online-Snake-Version von patorjk.com.", "en": "Popular online snake version from patorjk.com.", "ar": "نسخة ثعبان شعبية من patorjk.com." },
+    "category": "arcade", "tags": ["snake", "classic"], "developer": "patorjk", "source": "patorjk.com (kostenlos spielbar)", "license": "Free to play (siehe Quelle)",
+    "playUrl": "https://patorjk.com/games/snake/", "embedType": "external", "thumbnail": "https://picsum.photos/seed/mgv-psnake/640/400",
+    "rating": 4.3, "plays": 14530, "status": "published", "featured": false, "trending": false, "devices": ["desktop"], "createdAt": "2026-01-20"
+  },
+  {
+    "id": "g017", "slug": "pacman-google", "title": "Pac-Man (Google Doodle)",
+    "description": { "de": "Das legendäre Google Pac-Man-Doodle von 2010.", "en": "The legendary Google Pac-Man doodle from 2010.", "ar": "دومبودل باك-مان الأسطوري من غوغل 2010." },
+    "category": "arcade", "tags": ["pacman", "classic", "google"], "developer": "Google", "source": "Google Doodle (google.com)", "license": "Free to play (siehe Quelle)",
+    "playUrl": "https://www.google.com/logos/2010/pacman10-i.html", "embedType": "external", "thumbnail": "https://picsum.photos/seed/mgv-pacman/640/400",
+    "rating": 4.8, "plays": 28940, "status": "published", "featured": true, "trending": true, "devices": ["mobile", "desktop"], "createdAt": "2026-01-21"
+  },
+  {
+    "id": "g018", "slug": "pacman-js", "title": "Pac-Man JS",
+    "description": { "de": "Open-Source Pac-Man in JavaScript.", "en": "Open-source Pac-Man in JavaScript.", "ar": "باك-مان مفتوح المصدر بلغة جافاسكريبت." },
+    "category": "arcade", "tags": ["pacman", "open-source"], "developer": "Platzh1rsch", "source": "platzh1rsch.ch (Open Source)", "license": "GPL-2.0 (siehe Quelle)",
+    "playUrl": "https://pacman.platzh1rsch.ch/", "embedType": "external", "thumbnail": "https://picsum.photos/seed/mgv-pacjs/640/400",
+    "rating": 4.5, "plays": 16780, "status": "published", "featured": false, "trending": false, "devices": ["mobile", "desktop"], "createdAt": "2026-01-22"
+  }
+]

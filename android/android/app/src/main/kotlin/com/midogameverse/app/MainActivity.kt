@@ -1,0 +1,5 @@
+package com.midogameverse.app
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

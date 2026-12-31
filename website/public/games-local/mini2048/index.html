@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>2048 — MidoGameVerse</title>
+<style>body{margin:0;background:#0b0620;color:#f4f1ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;touch-action:none}h1{font-size:22px;margin:2px}#grid{display:grid;grid-template-columns:repeat(4,72px);gap:8px;background:#120b2e;padding:10px;border-radius:14px;border:2px solid #a855f7}.cell{width:72px;height:72px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:24px;background:#241455;color:#a79fc7}button{background:#a855f7;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}#hud{color:#22d3ee;font-weight:700}#msg{color:#fbbf24;font-weight:700;min-height:20px}</style></head>
+<body><h1>2048</h1><div id="hud">Punkte: 0 · Best: 0</div><div id="grid"></div><div id="msg">Pfeiltasten oder wischen</div><button id="again">↺ Neu</button>
+<script>
+let board,score,best=+localStorage.getItem('mgv2048best')||0;
+const bg={0:'#241455',2:'#3b2a6d',4:'#4c3585',8:'#f59e0b',16:'#f97316',32:'#ef4444',64:'#ec4899',128:'#a855f7',256:'#8b5cf6',512:'#22d3ee',1024:'#06b6d4',2048:'#eab308'};
+function empty(){return board.flatMap((r,i)=>r.map((v,j)=>v?null:[i,j])).filter(Boolean)}
+function add(){const e=empty();if(!e.length)return;const[i,j]=e[Math.floor(Math.random()*e.length)];board[i][j]=Math.random()<.9?2:4;}
+function reset(){board=Array.from({length:4},()=>Array(4).fill(0));score=0;add();add();draw();document.getElementById('msg').textContent='Pfeiltasten oder wischen';}
+function slide(row){const vals=row.filter(v=>v);const out=[];for(let i=0;i<vals.length;i++){if(vals[i]===vals[i+1]){out.push(vals[i]*2);score+=vals[i]*2;i++;}else out.push(vals[i]);}while(out.length<4)out.push(0);return out;}
+function move(dir){const before=JSON.stringify(board);let b=board.map(r=>[...r]);
+const horiz=dir==='l'||dir==='r';let rows=b.map((r,i)=> horiz? r : b.map(rr=>rr[i]));
+rows=rows.map(r=>{let s=slide(dir==='r'||dir==='d'?[...r].reverse():r);return (dir==='r'||dir==='d')?s.reverse():s;});
+if(horiz)b=rows;else b=rows[0].map((_,j)=>rows.map(r=>r[j]));
+if(JSON.stringify(b)!==before){board=b;add();if(score>best){best=score;localStorage.setItem('mgv2048best',best);}draw();
+if(board.flat().includes(2048))document.getElementById('msg').textContent='🏆 2048 erreicht! Weiter für Highscore.';
+if(!canMove())document.getElementById('msg').textContent='💥 Kein Zug mehr! Punkte: '+score;}}
+function canMove(){if(empty().length)return true;for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(board[i][j]===board[i][j+1]||board[i][j]===board[i+1]?.[j])return true;}return false;}
+function draw(){const g=document.getElementById('grid');g.innerHTML='';board.flat().forEach(v=>{const d=document.createElement('div');d.className='cell';d.textContent=v||'';d.style.background=bg[v]||'#eab308';if(v>=8)d.style.color='#fff';g.appendChild(d);});
+document.getElementById('hud').textContent='Punkte: '+score+' · Best: '+best;}
+addEventListener('keydown',e=>{const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(m){e.preventDefault();move(m);}});
+let sx,sy;const grid=document.getElementById('grid');
+grid.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+grid.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<24&&Math.abs(dy)<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));});
+document.getElementById('again').onclick=reset;reset();
+</script></body></html>

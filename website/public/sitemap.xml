@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://midogameverse.example.com/</loc></url>
+  <url><loc>https://midogameverse.example.com/games</loc></url>
+  <url><loc>https://midogameverse.example.com/categories</loc></url>
+  <url><loc>https://midogameverse.example.com/search</loc></url>
+  <url><loc>https://midogameverse.example.com/category/action</loc></url>
+  <url><loc>https://midogameverse.example.com/category/adventure</loc></url>
+  <url><loc>https://midogameverse.example.com/category/racing</loc></url>
+  <url><loc>https://midogameverse.example.com/category/sports</loc></url>
+  <url><loc>https://midogameverse.example.com/category/strategy</loc></url>
+  <url><loc>https://midogameverse.example.com/category/puzzle</loc></url>
+  <url><loc>https://midogameverse.example.com/category/arcade</loc></url>
+  <url><loc>https://midogameverse.example.com/category/simulation</loc></url>
+  <url><loc>https://midogameverse.example.com/category/multiplayer</loc></url>
+  <url><loc>https://midogameverse.example.com/category/educational</loc></url>
+  <url><loc>https://midogameverse.example.com/category/casual</loc></url>
+  <url><loc>https://midogameverse.example.com/category/brain</loc></url>
+  <url><loc>https://midogameverse.example.com/game/snake-classic</loc></url>
+  <url><loc>https://midogameverse.example.com/game/breakout</loc></url>
+  <url><loc>https://midogameverse.example.com/game/memory-match</loc></url>
+  <url><loc>https://midogameverse.example.com/game/2048-mgv</loc></url>
+  <url><loc>https://midogameverse.example.com/game/flappy-mgv</loc></url>
+  <url><loc>https://midogameverse.example.com/game/minesweeper</loc></url>
+  <url><loc>https://midogameverse.example.com/game/pong</loc></url>
+  <url><loc>https://midogameverse.example.com/game/asteroid-dodge</loc></url>
+  <url><loc>https://midogameverse.example.com/game/simon-says</loc></url>
+  <url><loc>https://midogameverse.example.com/game/whack-a-mole</loc></url>
+  <url><loc>https://midogameverse.example.com/game/math-quiz</loc></url>
+  <url><loc>https://midogameverse.example.com/game/color-match</loc></url>
+  <url><loc>https://midogameverse.example.com/game/2048-gabriele</loc></url>
+  <url><loc>https://midogameverse.example.com/game/clumsy-bird</loc></url>
+  <url><loc>https://midogameverse.example.com/game/trex-runner</loc></url>
+  <url><loc>https://midogameverse.example.com/game/snake-patorjk</loc></url>
+  <url><loc>https://midogameverse.example.com/game/pacman-google</loc></url>
+  <url><loc>https://midogameverse.example.com/game/pacman-js</loc></url>
+</urlset>
