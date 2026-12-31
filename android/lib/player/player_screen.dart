@@ -65,11 +65,15 @@ class _PlayerScreenState extends State<PlayerScreen> {
           onWebResourceError: (e) => setState(() => _error = true),
           onNavigationRequest: (req) {
             final uri = Uri.tryParse(req.url);
-            if (uri == null) return NavigationDecision.prevent;
-            if (uri.scheme != 'https' && uri.scheme != 'http')
+            if (uri == null) {
               return NavigationDecision.prevent;
-            if (_allowed.isEmpty || _allowed.contains(uri.host))
+            }
+            if (uri.scheme != 'https' && uri.scheme != 'http') {
+              return NavigationDecision.prevent;
+            }
+            if (_allowed.isEmpty || _allowed.contains(uri.host)) {
               return NavigationDecision.navigate;
+            }
             // Nicht erlaubte Domain: blockieren + extern anbieten
             Future.microtask(() => _showBlocked(req.url));
             return NavigationDecision.prevent;
@@ -99,16 +103,19 @@ class _PlayerScreenState extends State<PlayerScreen> {
         ],
       ),
     );
-    if (open == true) await _launch(Uri.parse(url));
+    if (open == true) {
+      await _launch(Uri.parse(url));
+    }
   }
 
   Future<void> _launch(Uri uri) async {
     try {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(_s.t('error'))));
+      }
     }
   }
 
