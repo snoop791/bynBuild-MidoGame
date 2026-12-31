@@ -1,9 +1,6 @@
-plugins {
-    id("com.android.application") version "8.6.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.0.20" apply false
-    id("dev.flutter.flutter-gradle-plugin") version "1.0.0" apply false
-}
-
+// Passend zu Flutter 3.35.1 (offizielles Template): KEIN plugins-Block im Root.
+// Plugin-Versionen werden in settings.gradle.kts deklariert (apply false fuer AGP/Kotlin),
+// das Flutter-Gradle-Plugin kommt per includeBuild aus dem Flutter-SDK (ohne Version im App-Modul).
 allprojects {
     repositories {
         google()
@@ -11,7 +8,10 @@ allprojects {
     }
 }
 
-val newBuildDir: Directory = rootProject.layout.buildDirectory.dir("../../build").get()
+val newBuildDir: Directory =
+    rootProject.layout.buildDirectory
+        .dir("../../build")
+        .get()
 rootProject.layout.buildDirectory.value(newBuildDir)
 
 subprojects {
